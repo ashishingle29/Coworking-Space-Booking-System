@@ -54,4 +54,17 @@ const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
   console.log(`Server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
+
+  // Keep-Alive self-ping to prevent Render Free tier idle sleep
+  const externalUrl = process.env.RENDER_EXTERNAL_URL || 'https://coworking-backend-33g6.onrender.com';
+  if (process.env.NODE_ENV === 'production' || process.env.RENDER_EXTERNAL_URL) {
+    setInterval(() => {
+      const https = require('https');
+      https.get(`${externalUrl}/spaces`, (res) => {
+        console.log(`[Keep-Alive] Pinged ${externalUrl}/spaces - Status: ${res.statusCode}`);
+      }).on('error', (err) => {
+        console.error('[Keep-Alive] Ping error:', err.message);
+      });
+    }, 10 * 60 * 1000); // Ping every 10 minutes
+  }
 });
