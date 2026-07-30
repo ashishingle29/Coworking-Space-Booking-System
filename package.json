@@ -1,12 +1,22 @@
 {
-  "name": "coworking",
+  "name": "coworking-booking-system",
   "version": "1.0.0",
-  "description": "A full-stack Co-working Space Desk & Room Booking System built with **Node.js, Express, MongoDB (Mongoose), React, Axios, and JWT**.",
-  "license": "ISC",
-  "author": "",
-  "type": "commonjs",
-  "main": "index.js",
+  "description": "Full-stack Co-working Space Desk & Room Booking System with Concurrency Engine",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  }
+    "docker:up": "docker-compose up --build",
+    "docker:down": "docker-compose down",
+    "test:concurrency": "node backend/test-concurrency.js"
+  },
+  "keywords": [
+    "coworking",
+    "booking-system",
+    "react",
+    "express",
+    "mongodb",
+    "concurrency-control",
+    "jwt-authentication"
+  ],
+  "author": "Ashish Ingle",
+  "license": "MIT"
 }
