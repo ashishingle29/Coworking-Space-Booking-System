@@ -1,0 +1,50 @@
+services:
+  # MongoDB Replica Set (Required for MongoDB Transactions)
+  mongo:
+    image: mongo:7.0
+    container_name: coworking-mongo
+    command: ["--replSet", "rs0", "--bind_ip_all"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD-SHELL", "mongosh --eval 'try { if (rs.status().ok === 1) process.exit(0); } catch(e) { rs.initiate({_id: \"rs0\", members: [{_id: 0, host: \"mongo:27017\"}]}); }' --quiet"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  # Express Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: coworking-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGODB_URI=mongodb://mongo:27017/coworking?replicaSet=rs0
+      - JWT_SECRET=super_secret_jwt_access_key_15m
+      - REFRESH_TOKEN_SECRET=super_secret_refresh_key_7d
+      - NODE_ENV=production
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  # React Frontend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: coworking-frontend
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_API_BASE_URL=http://localhost:5000
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:

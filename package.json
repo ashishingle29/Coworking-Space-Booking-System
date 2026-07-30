@@ -1,0 +1,12 @@
+{
+  "name": "coworking",
+  "version": "1.0.0",
+  "description": "A full-stack Co-working Space Desk & Room Booking System built with **Node.js, Express, MongoDB (Mongoose), React, Axios, and JWT**.",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
